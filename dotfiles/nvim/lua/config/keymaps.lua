@@ -1,0 +1,2 @@
+-- Your custom keymaps go here
+-- Example: vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
