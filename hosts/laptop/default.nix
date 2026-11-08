@@ -1,4 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   mountUid = toString config.users.users.magoa.uid;
@@ -6,44 +12,90 @@ let
 
   # Only filesystems without native Unix permissions accept these options.
   ownershipOptions = {
-    vfat  = [ "uid=${mountUid}" "gid=${mountGid}" "fmask=0177" "dmask=077" ];
-    exfat = [ "uid=${mountUid}" "gid=${mountGid}" "fmask=0177" "dmask=077" ];
+    vfat = [
+      "uid=${mountUid}"
+      "gid=${mountGid}"
+      "fmask=0177"
+      "dmask=077"
+    ];
+    exfat = [
+      "uid=${mountUid}"
+      "gid=${mountGid}"
+      "fmask=0177"
+      "dmask=077"
+    ];
   };
 
   autoMounts = [
-    { mountpoint = "/media/teapot";        uuid = "003B-3D17"; fsType = "exfat"; }
-    { mountpoint = "/media/coffeepot";     uuid = "67E3-17ED"; fsType = "vfat"; }
-    { mountpoint = "/media/usb";           uuid = "57F6-B30A"; fsType = "vfat"; }
-    { mountpoint = "/media/plain-hardrive"; uuid = "577E-0F94"; fsType = "vfat"; }
-    { mountpoint = "/media/rorqual";       uuid = "7d3796a2-6570-47c7-a5cf-0d3e33cefc37"; fsType = "ext4"; }
-    { mountpoint = "/media/loutre";        uuid = "acd63365-8604-4409-9339-11dd00e159bd"; fsType = "ext4"; }
-    { mountpoint = "/media/ebook";         uuid = "564A-6EB5"; fsType = "vfat"; }
+    {
+      mountpoint = "/media/teapot";
+      uuid = "003B-3D17";
+      fsType = "exfat";
+    }
+    {
+      mountpoint = "/media/coffeepot";
+      uuid = "67E3-17ED";
+      fsType = "vfat";
+    }
+    {
+      mountpoint = "/media/usb";
+      uuid = "57F6-B30A";
+      fsType = "vfat";
+    }
+    {
+      mountpoint = "/media/plain-hardrive";
+      uuid = "577E-0F94";
+      fsType = "vfat";
+    }
+    {
+      mountpoint = "/media/rorqual";
+      uuid = "7d3796a2-6570-47c7-a5cf-0d3e33cefc37";
+      fsType = "ext4";
+    }
+    {
+      mountpoint = "/media/loutre";
+      uuid = "acd63365-8604-4409-9339-11dd00e159bd";
+      fsType = "ext4";
+    }
+    {
+      mountpoint = "/media/ebook";
+      uuid = "564A-6EB5";
+      fsType = "vfat";
+    }
   ];
 
-  mkAutoMount = { mountpoint, uuid, fsType }: {
-    name = mountpoint;
-    value = {
-      device = "/dev/disk/by-uuid/${uuid}";
-      inherit fsType;
-      noCheck = true;
-      options = [
-        "nofail"
-        "users"                            # any user may umount (see note below)
-        "x-systemd.automount"
-        "x-systemd.device-timeout=5s"
-        "x-systemd.idle-timeout=60"        # unmount after 60s idle, safer for removable drives
-      ] ++ (ownershipOptions.${fsType} or [ ]);
+  mkAutoMount =
+    {
+      mountpoint,
+      uuid,
+      fsType,
+    }:
+    {
+      name = mountpoint;
+      value = {
+        device = "/dev/disk/by-uuid/${uuid}";
+        inherit fsType;
+        noCheck = true;
+        options = [
+          "nofail"
+          "users" # any user may umount (see note below)
+          "x-systemd.automount"
+          "x-systemd.device-timeout=5s"
+          "x-systemd.idle-timeout=60" # unmount after 60s idle, safer for removable drives
+        ]
+        ++ (ownershipOptions.${fsType} or [ ]);
+      };
     };
-  };
 in
 {
-  imports =
-    [
-      ./hardware.nix
-    ];
+  imports = [
+    ./hardware.nix
+  ];
 
-
-  boot.supportedFilesystems = [ "ntfs" "exfat" ];
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+  ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   # Work around the UAS disconnects on the Seagate Expansion (0bc2:2037)
@@ -92,35 +144,34 @@ in
     dates = "weekly";
     options = "--delete-older-than 7d";
   };
-  
+
   nix.settings.auto-optimise-store = true;
 
-
-  networking.firewall.allowedTCPPorts = [ 
-    /* SSH */
+  networking.firewall.allowedTCPPorts = [
+    # SSH
     22
-    /* python http */
+    # python http
     8000
   ];
 
   users.users.magoa = {
     isNormalUser = true;
     uid = 1000;
-    extraGroups = [ 
+    extraGroups = [
       "wheel" # Keep wheel for root access
-      "audio" #for pulse audio
-    ]; 
+      "audio" # for pulse audio
+    ];
     packages = with pkgs; [
     ];
-    useDefaultShell = false; 
-    
+    useDefaultShell = false;
+
     # Set fish as the default user shell
     shell = pkgs.fish;
   };
 
   # Define system wide packages
   environment.systemPackages = with pkgs; [
-		psmisc # contains killall
+    psmisc # contains killall
     veracrypt
     bash
     neovim
@@ -132,21 +183,24 @@ in
     brightnessctl
     btop
     ncdu
-		lua
-		pkgs.lua51Packages.lgi
-		cairo # for drawing in lua for Ironbar
+    lua
+    pkgs.lua51Packages.lgi
+    cairo # for drawing in lua for Ironbar
     unzip
     pkgs.xwayland-satellite # for x11 app to use wayland
   ];
-	environment.variables = {
-		GI_TYPELIB_PATH = "${pkgs.upower}/lib/girepository-1.0";
-	};
+  environment.variables = {
+    GI_TYPELIB_PATH = "${pkgs.upower}/lib/girepository-1.0";
+  };
   nixpkgs.config.allowUnfree = true;
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   system.stateVersion = "26.05";
 
   # Need to be enable before defining fish for users
