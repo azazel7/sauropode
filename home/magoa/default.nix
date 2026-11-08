@@ -1,4 +1,10 @@
-{ config, pkgs, services, inputs, ... }:
+{
+  config,
+  pkgs,
+  services,
+  inputs,
+  ...
+}:
 
 let
   dotfiles = "${config.home.homeDirectory}/sauropode/dotfiles";
@@ -9,43 +15,42 @@ let
 
 in
 
-
 {
-	home.username = "magoa";
-	home.homeDirectory = "/home/magoa";
-	home.sessionVariables.EDITOR = "nvim";
-	home.sessionVariables.VISUAL = "nvim";
+  home.username = "magoa";
+  home.homeDirectory = "/home/magoa";
+  home.sessionVariables.EDITOR = "nvim";
+  home.sessionVariables.VISUAL = "nvim";
   xdg.enable = true;
-	imports = [
-		../../modules/neovim.nix
-		../../modules/fish.nix
-		../../modules/firefox.nix
-		../../modules/pamixer.nix
-		../../modules/sunsetr.nix
+  imports = [
+    ../../modules/neovim.nix
+    ../../modules/fish.nix
+    ../../modules/firefox.nix
+    ../../modules/pamixer.nix
+    ../../modules/sunsetr.nix
     ../../modules/niri/default.nix
-		../../modules/flowblade.nix
-		../../modules/pdftk.nix
-		../../modules/shikane.nix
-		../../modules/nvim.nix
+    ../../modules/flowblade.nix
+    ../../modules/pdftk.nix
+    ../../modules/shikane.nix
+    ../../modules/nvim.nix
     ./scheduled.nix
-	];
+  ];
   xdg.configFile = {
-    btop         = link "btop";
-    ncmpcpp      = link "ncmpcpp";
-    nvim         = link "nvim";
-    ranger       = link "ranger";
-    rmpc         = link "rmpc";
-    vlc          = link "vlc";
+    btop = link "btop";
+    ncmpcpp = link "ncmpcpp";
+    nvim = link "nvim";
+    ranger = link "ranger";
+    rmpc = link "rmpc";
+    vlc = link "vlc";
     transmission = link "transmission";
-    mgba         = link "mgba";
+    mgba = link "mgba";
   };
-	home.stateVersion = "26.05";
-	programs.bash = {
-		enable = true;
-		shellAliases = {
-			ll = "lsd -lah";
-		};
-	};
+  home.stateVersion = "26.05";
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      ll = "lsd -lah";
+    };
+  };
   programs.git = {
     enable = true;
     settings = {
@@ -68,42 +73,42 @@ in
     };
   };
 
-	home.packages = with pkgs; [
-			ripgrep
-			nil
-			nixpkgs-fmt
-			nodejs
-			gcc
-      jaq
-      lsd /* better ls */
-			ranger
-      thunderbird
-      obsidian
-      avidemux
-      pass
-      qtpass
-      evince
-      blueman
-      yt-dlp
-      gcolor3
-      cmatrix
-      cbonsai
-      sshfs
-      transmission_4-gtk
-      mpd
-      ncmpcpp
-      mpc
-      timer
-      python3
-      handbrake
-      mgba
-      discord
-      weechat
-      imagemagick
-      go-mtpfs
-      libreoffice-fresh
-      inputs.clown.packages.${pkgs.system}.default
-	];
+  home.packages = with pkgs; [
+    ripgrep
+    nil
+    nixpkgs-fmt
+    nodejs
+    gcc
+    jaq
+    lsd # better ls
+    ranger
+    thunderbird
+    obsidian
+    avidemux
+    pass
+    qtpass
+    evince
+    blueman
+    yt-dlp
+    gcolor3
+    cmatrix
+    cbonsai
+    sshfs
+    transmission_4-gtk
+    mpd
+    ncmpcpp
+    mpc
+    timer
+    python3
+    handbrake
+    mgba
+    discord
+    weechat
+    imagemagick
+    go-mtpfs
+    libreoffice-fresh
+    inputs.clown.packages.${pkgs.system}.default
+  ];
   services.mpd = {
     enable = true;
     musicDirectory = "${config.home.homeDirectory}/music";
