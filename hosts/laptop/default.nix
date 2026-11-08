@@ -134,6 +134,7 @@ in
 		lua
 		pkgs.lua51Packages.lgi
 		cairo # for drawing in lua for Ironbar
+    unzip
     pkgs.xwayland-satellite # for x11 app to use wayland
   ];
 	environment.variables = {
