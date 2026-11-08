@@ -126,6 +126,7 @@ in
     neovim
     wget
     alacritty
+    kitty
     vlc
     pavucontrol
     brightnessctl
