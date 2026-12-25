@@ -129,6 +129,7 @@ in
     weechat
     imagemagick
     go-mtpfs
+    jdk
     libreoffice-fresh
     ascii-image-converter
     inputs.clown.packages.${pkgs.system}.default

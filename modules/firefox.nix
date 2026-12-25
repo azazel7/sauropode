@@ -106,6 +106,11 @@ in
             installation_mode = "force_installed";
             private_browsing = true;
           };
+          # CG Local (CodinGame IDE sync with a local file)
+          "{5aa8ef53-de72-474a-8ef1-03960a8e19f7}" = {
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/cg-local/latest.xpi";
+            installation_mode = "force_installed";
+          };
           # Theme
           # Need to download and install the theme before setting it later on
           "graffiti-bold-colorway@mozilla.org" = {
