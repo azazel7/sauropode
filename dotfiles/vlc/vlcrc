@@ -1,5 +1,5 @@
 ﻿###
-###  vlc 3.0.23
+###  vlc 3.0.24
 ###
 
 ###
@@ -330,6 +330,9 @@
 
 # ? (integer)
 #sout-chromecast-port=8009
+
+# ? (string)
+#sout-chromecast-device-name=
 
 # ? (boolean)
 #sout-chromecast-video=1
@@ -767,104 +770,6 @@
 
 # CBR encoding (boolean)
 #sout-vorbis-cbr=0
-
-[schroedinger] # Dirac video decoder using libschroedinger
-
-# Rate control method (string)
-#sout-schro-rate-control=
-
-# Constant quality factor (float)
-#sout-schro-quality=-1.000000
-
-# Noise Threshold (float)
-#sout-schro-noise-threshold=-1.000000
-
-# CBR bitrate (kbps) (integer)
-#sout-schro-bitrate=-1
-
-# Maximum bitrate (kbps) (integer)
-#sout-schro-max-bitrate=-1
-
-# Minimum bitrate (kbps) (integer)
-#sout-schro-min-bitrate=-1
-
-# GOP structure (string)
-#sout-schro-gop-structure=
-
-# GOP length (integer)
-#sout-schro-gop-length=-1
-
-# Chroma format (string)
-#sout-schro-chroma-fmt=420
-
-# Picture coding mode (string)
-#sout-schro-coding-mode=auto
-
-# Motion Vector precision (string)
-#sout-schro-mv-precision=
-
-# Size of motion compensation blocks (string)
-#sout-schro-motion-block-size=
-
-# Overlap of motion compensation blocks (string)
-#sout-schro-motion-block-overlap=
-
-# Three component motion estimation (integer)
-#sout-schro-me-combined=-1
-
-# Enable hierarchical Motion Estimation (integer)
-#sout-schro-enable-hierarchical-me=-1
-
-# Number of levels of downsampling (integer)
-#sout-schro-downsample-levels=-1
-
-# Enable Global Motion Estimation (integer)
-#sout-schro-enable-global-me=-1
-
-# Enable Phase Correlation Estimation (integer)
-#sout-schro-enable-phasecorr-me=-1
-
-# Intra picture DWT filter (string)
-#sout-schro-intra-wavelet=
-
-# Inter picture DWT filter (string)
-#sout-schro-inter-wavelet=
-
-# Number of DWT iterations (integer)
-#sout-schro-transform-depth=-1
-
-# Enable multiple quantizers (integer)
-#sout-schro-enable-multiquant=-1
-
-# Size of code blocks in each subband (string)
-#sout-schro-codeblock-size=
-
-# Prefilter (string)
-#sout-schro-filtering=
-
-# Amount of prefiltering (float)
-#sout-schro-filter-value=-1.000000
-
-# Enable Scene Change Detection (integer)
-#sout-schro-enable-scd=-1
-
-# perceptual weighting method (string)
-#sout-schro-perceptual-weighting=
-
-# perceptual distance (float)
-#sout-schro-perceptual-distance=-1.000000
-
-# Disable arithmetic coding (integer)
-#sout-schro-enable-noarith=-1
-
-# Horizontal slices per frame (integer)
-#sout-schro-horiz-slices=-1
-
-# Vertical slices per frame (integer)
-#sout-schro-vert-slices=-1
-
-# Force Profile (string)
-#sout-schro-force-profile=
 
 [spudec] # DVD subtitles decoder
 
@@ -1320,6 +1225,9 @@ qt-privacy-ask=0
 # Password (string)
 #sftp-pwd=
 
+# Private key file (string)
+#sftp-privatekey=
+
 [dvdread] # DVDRead Input (no menu support)
 
 # DVD angle (integer)
@@ -1570,42 +1478,16 @@ qt-privacy-ask=0
 # Crypto key length in bytes (integer)
 #key-length=16
 
-#  SRT Stream ID (string)
+# SRT Stream ID (string)
 #streamid=
+
+# SRT mode (integer)
+#mode=0
 
 [filesystem] # File input
 
 # List special files (boolean)
 #list-special-files=0
-
-[rist] # RIST input
-
-# RIST maximum packet size (bytes) (integer)
-#packet-size=1472
-
-# RIST demux/decode maximum jitter (default is 5ms) (integer)
-#maximum-jitter=5
-
-# RIST latency (ms) (integer)
-#latency=1000
-
-# RIST nack retry interval (ms) (integer)
-#retry-interval=132
-
-# RIST reorder buffer (ms) (integer)
-#reorder-buffer=70
-
-# RIST maximum retry count (integer)
-#max-retries=10
-
-# RIST nack type, 0 = range, 1 = bitmask. Default is range (integer)
-#nack-type=0
-
-# Disable NACK output packets (boolean)
-#disable-nacks=0
-
-# Do not check for a valid rtcp message from the encoder (boolean)
-#mcast-blind-nacks=0
 
 [http] # HTTP input
 
@@ -2479,7 +2361,7 @@ qt-privacy-ask=0
 #sout-avi-subject=
 
 # Encoder (string)
-#sout-avi-encoder=VLC Media Player - 3.0.23 Vetinari
+#sout-avi-encoder=VLC Media Player - 3.0.24 Vetinari
 
 # Keywords (string)
 #sout-avi-keywords=
@@ -2564,23 +2446,6 @@ qt-privacy-ask=0
 
 # Group packets (integer)
 #sout-udp-group=1
-
-[access_output_rist] # RIST stream output
-
-# RIST target packet size (bytes) (integer)
-#sout-rist-packet-size=1328
-
-# RIST data output caching size (ms) (integer)
-#sout-rist-caching=50
-
-# RIST retry-buffer queue size (ms) (integer)
-#sout-rist-buffer-size=0
-
-# SSRC used in RTP output (default is random, i.e. 0) (integer)
-#sout-rist-ssrc=0
-
-# Stream name (string)
-#sout-rist-stream-name=
 
 [access_output_livehttp] # HTTP Live streaming output
 
