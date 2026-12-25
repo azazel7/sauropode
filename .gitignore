@@ -1,1 +1,11 @@
-config/ranger/history
+dotfiles/transmission/bandwidth-groups.json
+dotfiles/transmission/dbus-peer
+dotfiles/transmission/dht.dat
+dotfiles/transmission/lock
+dotfiles/transmission/lock.startup
+dotfiles/transmission/queue.json
+dotfiles/transmission/resume/*
+dotfiles/transmission/stats.json
+dotfiles/transmission/torrents/*
+dotfiles/vlc/vlc-qt-interface.conf
+
