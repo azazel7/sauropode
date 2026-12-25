@@ -14,7 +14,6 @@ let
   };
 
 in
-
 {
   home.username = "magoa";
   home.homeDirectory = "/home/magoa";
@@ -131,6 +130,7 @@ in
     imagemagick
     go-mtpfs
     libreoffice-fresh
+    ascii-image-converter
     inputs.clown.packages.${pkgs.system}.default
   ];
   services.mpd = {
