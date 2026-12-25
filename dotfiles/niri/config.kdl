@@ -198,6 +198,7 @@ window-rule {
     match title=r#".*(Open|Save|Select).*"#
     match title=r#".*File.*"#
     match app-id=r#"org\.gtk\.FileChooserDialog"#
+    match app-id=r#"org\.gnome\.Nautilus"#
     match app-id=r#"avidemux"# title=r#".*Select Video File.*"#
     open-floating true
     // default-column-width { proportion 0.0; }
