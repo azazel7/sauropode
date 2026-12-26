@@ -11,6 +11,7 @@ return {
 				changedelete = { text = "▎" },
 			},
 			current_line_blame = false, -- toggle with <leader>gbb below
+			attach_to_untracked = true, -- otherwise on_attach (and all <leader>gh keymaps) never fires on new files
 			on_attach = function(bufnr)
 				local gs = require("gitsigns")
 				local gd = require("config.gitdiff")
@@ -46,6 +47,18 @@ return {
 				end, "Revert selected lines")
 				map("n", "<leader>ghu", gs.undo_stage_hunk, "Undo stage hunk")
 				map("n", "<leader>ghS", gs.stage_buffer, "Stage whole file")
+				map("n", "<leader>ghA", function()
+					vim.system({ "git", "add", "--", vim.api.nvim_buf_get_name(bufnr) }, {}, function(res)
+						vim.schedule(function()
+							if res.code == 0 then
+								vim.notify("git add: " .. vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ":."))
+								require("gitsigns").refresh()
+							else
+								vim.notify("git add failed: " .. (res.stderr or ""), vim.log.levels.ERROR)
+							end
+						end)
+					end)
+				end, "Track file (git add)")
 				map("n", "<leader>ghp", gs.preview_hunk, "Preview hunk")
 
 				-- blame
