@@ -100,6 +100,9 @@ return {
 						item(0xf0f6, "Find text", "g", "Telescope live_grep"),
 						item(0xf013, "Nvim Config", "c", "edit " .. vim.fn.stdpath("config") .. "/init.lua"),
 						item(0xf0ad, "Lazy", "l", "Lazy"),
+						item(0xf11c, "Shortcuts", "?", function()
+							require("which-key").show({ global = true })
+						end),
 						item(0xf011, "Quit", "q", "qa"),
 					},
 					footer = footer,
