@@ -7,5 +7,6 @@ dotfiles/transmission/queue.json
 dotfiles/transmission/resume/*
 dotfiles/transmission/stats.json
 dotfiles/transmission/torrents/*
+dotfiles/transmission/settings.json
 dotfiles/vlc/vlc-qt-interface.conf
 
