@@ -188,6 +188,7 @@ in
     cairo # for drawing in lua for Ironbar
     unzip
     pkgs.xwayland-satellite # for x11 app to use wayland
+    perf
   ];
   environment.variables = {
     GI_TYPELIB_PATH = "${pkgs.upower}/lib/girepository-1.0";
