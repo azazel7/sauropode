@@ -87,7 +87,10 @@ return {
 		dependencies = { "rafamadriz/friendly-snippets" }, -- optional: ready-made snippets
 		event = { "InsertEnter", "CmdlineEnter" },
 		opts = {
-			keymap = { preset = "default" }, -- see the keys below
+			keymap = {
+				preset = "default",
+				["<CR>"] = { "accept", "fallback" }, -- accept the selected suggestion instead of inserting a newline
+			},
 			appearance = { nerd_font_variant = "mono" },
 			completion = {
 				documentation = { auto_show = true, auto_show_delay_ms = 300 },
