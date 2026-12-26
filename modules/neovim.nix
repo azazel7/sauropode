@@ -8,6 +8,9 @@
      fd
      fzf
 
+    # Clipboard provider for 'clipboard=unnamedplus' (Wayland)
+     wl-clipboard
+
     # Language Servers
      lua-language-server
      nil                  # nix language server
