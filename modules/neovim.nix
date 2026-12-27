@@ -1,9 +1,16 @@
-{ config, pkgs, ... }: {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    initLua = lib.mkForce "";
     # Install dependencies natively via Nix so Mason doesn't have to download binaries
     extraPackages = with pkgs; [
       rustc
