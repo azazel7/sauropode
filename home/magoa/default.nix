@@ -30,7 +30,6 @@ in
     ../../modules/flowblade.nix
     ../../modules/pdftk.nix
     ../../modules/shikane.nix
-    ../../modules/nvim.nix
     ./scheduled.nix
   ];
   xdg.configFile = {
